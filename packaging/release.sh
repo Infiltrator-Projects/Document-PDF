@@ -14,4 +14,4 @@ bash -n "$work/$run"
 [[ $(wc -c < "$work/$run") -lt 16384 ]]
 mkdir -p dist
 install -m 0755 "$work/$run" dist/
-install -m 0644 "$work/infiltrator-document-pdf_${version}_amd64.deb" dist/
+install -m 0644 "$work/document-pdf_${version}_amd64.deb" dist/
