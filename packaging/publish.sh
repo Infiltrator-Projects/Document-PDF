@@ -31,7 +31,7 @@ if gh release view "$tag" --json isDraft > /dev/null 2>&1; then
 else
     gh release create "$tag" "dist/$run" "dist/$deb" --target "$GITHUB_SHA" --draft \
         --title "Document-PDF $version" \
-        --notes 'Sample provider for the Document v1 ABI. Both installers place sample-document-pdf.so in /System/Resources/DataTypes/Documents. Only synthetic sample data is supported.'
+        --notes 'Both installers put document-pdf.so in /System/Resources/DataTypes/Documents. The provider ID is document-pdf. This version only recognises test records. Real files remain unsupported.'
 fi
 verify draft
 gh release edit "$tag" --draft=false --latest

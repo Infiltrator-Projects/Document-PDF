@@ -6,7 +6,7 @@ export LC_ALL=C
 cd "$(dirname "$0")/.."
 readonly pkg=infiltrator-document-pdf version=$(<VERSION)
 readonly directory='/System/Resources/DataTypes/Documents'
-readonly target="$directory/sample-document-pdf.so"
+readonly target="$directory/document-pdf.so"
 portable="dist/${pkg}_${version}_amd64.deb"
 run="dist/document-pdf-$version-native-installer.run"
 work=$(mktemp -d)

@@ -3,8 +3,8 @@
 #include <infiltratr/graphics.h>
 
 namespace {
-// Only the test record belongs to this sample. Never claim a real PDF file.
-constexpr char signature[] = "sample-document-pdf\n";
+// Accept only the private test record until the file decoder is implemented.
+constexpr char signature[] = "document-pdf\n";
 constexpr size_t prefix = sizeof signature - 1;
 
 int32_t probe(const InfiltratrFileSourceV1 *source)
@@ -87,8 +87,8 @@ constexpr InfiltratrDocumentProviderV1 make_table()
     InfiltratrDocumentProviderV1 api{};
     api.struct_size = sizeof api;
     api.abi_version = INFILTRATR_DOCUMENT_PROVIDER_ABI;
-    api.id = "sample-document-pdf";
-    api.name = "PDF sample";
+    api.id = "document-pdf";
+    api.name = "PDF";
     api.extensions = "";
     api.probe = probe;
     api.open = open_reader;
