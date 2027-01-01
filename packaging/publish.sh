@@ -31,7 +31,7 @@ if gh release view "$tag" --json isDraft > /dev/null 2>&1; then
 else
     gh release create "$tag" "dist/$run" "dist/$deb" --target "$GITHUB_SHA" --draft \
         --title "Document-PDF $version" \
-        --notes 'Both installers put document-pdf.so in /System/Resources/DataTypes/Documents. The provider ID is document-pdf. This version only recognises test records. Real files remain unsupported.'
+        --notes 'Installs document-pdf.so in the existing folder. The native installer reports missing build tools without installing other packages. The provider still accepts test records only.'
 fi
 verify draft
 gh release edit "$tag" --draft=false --latest
